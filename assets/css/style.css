@@ -1,0 +1,919 @@
+/**
+ * Quiz App - Asosiy CSS
+ * Glassmorphism dizayn, mobil-first
+ */
+
+/* ========== UMUMIY ========== */
+:root {
+    --primary: #6C63FF;
+    --primary-dark: #5A52D5;
+    --secondary: #FF6584;
+    --success: #00C853;
+    --danger: #FF1744;
+    --warning: #FFD600;
+    --dark: #1a1a2e;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    --text-white: #ffffff;
+    --text-light: rgba(255, 255, 255, 0.85);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: var(--text-white);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ========== ANIMATSIYALI FON ========== */
+.bg-animated {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.bg-animated .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: floatShape 15s infinite ease-in-out;
+}
+
+.bg-animated .shape:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    background: var(--primary);
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 12s;
+}
+
+.bg-animated .shape:nth-child(2) {
+    width: 120px;
+    height: 120px;
+    background: var(--secondary);
+    top: 60%;
+    right: 10%;
+    animation-delay: 2s;
+    animation-duration: 18s;
+}
+
+.bg-animated .shape:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    background: var(--warning);
+    bottom: 15%;
+    left: 30%;
+    animation-delay: 4s;
+    animation-duration: 14s;
+}
+
+.bg-animated .shape:nth-child(4) {
+    width: 100px;
+    height: 100px;
+    background: var(--success);
+    top: 30%;
+    right: 30%;
+    animation-delay: 1s;
+    animation-duration: 16s;
+}
+
+.bg-animated .shape:nth-child(5) {
+    width: 50px;
+    height: 50px;
+    background: #00BCD4;
+    top: 80%;
+    left: 60%;
+    animation-delay: 3s;
+    animation-duration: 20s;
+}
+
+.bg-animated .shape:nth-child(6) {
+    width: 90px;
+    height: 90px;
+    background: #E040FB;
+    top: 5%;
+    right: 20%;
+    animation-delay: 5s;
+    animation-duration: 13s;
+}
+
+@keyframes floatShape {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateY(-30px) rotate(90deg) scale(1.1);
+    }
+    50% {
+        transform: translateY(20px) rotate(180deg) scale(0.9);
+    }
+    75% {
+        transform: translateY(-15px) rotate(270deg) scale(1.05);
+    }
+}
+
+/* ========== GLASSMORPHISM ========== */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== NAVBAR ========== */
+.navbar-glass {
+    background: rgba(15, 12, 41, 0.8) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 0;
+}
+
+.navbar-glass .navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--text-white) !important;
+}
+
+.navbar-glass .navbar-brand i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.navbar-glass .nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.navbar-glass .nav-link:hover,
+.navbar-glass .nav-link.active {
+    color: var(--text-white) !important;
+    background: rgba(108, 99, 255, 0.3);
+}
+
+/* ========== TUGMALAR ========== */
+.btn-glass {
+    background: rgba(108, 99, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(108, 99, 255, 0.5);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-glass:hover {
+    background: rgba(108, 99, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+    color: white;
+}
+
+.btn-glass:active {
+    transform: translateY(0);
+}
+
+.btn-glass-success {
+    background: rgba(0, 200, 83, 0.4);
+    border-color: rgba(0, 200, 83, 0.5);
+}
+
+.btn-glass-success:hover {
+    background: rgba(0, 200, 83, 0.6);
+    box-shadow: 0 6px 20px rgba(0, 200, 83, 0.4);
+}
+
+.btn-glass-danger {
+    background: rgba(255, 23, 68, 0.4);
+    border-color: rgba(255, 23, 68, 0.5);
+}
+
+.btn-glass-danger:hover {
+    background: rgba(255, 23, 68, 0.6);
+    box-shadow: 0 6px 20px rgba(255, 23, 68, 0.4);
+}
+
+.btn-glass-warning {
+    background: rgba(255, 214, 0, 0.3);
+    border-color: rgba(255, 214, 0, 0.5);
+}
+
+.btn-glass-warning:hover {
+    background: rgba(255, 214, 0, 0.5);
+    box-shadow: 0 6px 20px rgba(255, 214, 0, 0.3);
+}
+
+.btn-glass-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-glass-secondary:hover {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* ========== HERO SECTION ========== */
+.hero-section {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-section h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff, #c7c5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-section p {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.hero-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ========== FORM ELEMENTLARI ========== */
+.form-glass {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: white;
+    padding: 14px 18px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-glass:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.25);
+    color: white;
+    outline: none;
+}
+
+.form-glass::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-label-glass {
+    color: var(--text-light);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+/* ========== SAVOL KARTASI ========== */
+.question-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.question-card .question-number {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 32px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.question-card .question-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+/* ========== VARIANT TUGMALARI ========== */
+.option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    color: var(--text-white);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn:hover {
+    background: rgba(108, 99, 255, 0.2);
+    border-color: rgba(108, 99, 255, 0.4);
+    transform: translateX(5px);
+}
+
+.option-btn.correct {
+    background: rgba(0, 200, 83, 0.3) !important;
+    border-color: var(--success) !important;
+    animation: correctPulse 0.5s ease;
+}
+
+.option-btn.wrong {
+    background: rgba(255, 23, 68, 0.3) !important;
+    border-color: var(--danger) !important;
+    animation: wrongShake 0.5s ease;
+}
+
+.option-btn.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.option-btn .option-label {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    text-align: center;
+    line-height: 28px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-right: 12px;
+}
+
+@keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+@keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+/* ========== FAN KARTASI ========== */
+.subject-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--text-white);
+    display: block;
+}
+
+.subject-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(108, 99, 255, 0.3);
+    border-color: var(--primary);
+    color: var(--text-white);
+}
+
+.subject-card .subject-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.subject-card .subject-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.subject-card .subject-count {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 6px;
+}
+
+/* ========== NATIJA SAHIFASI ========== */
+.result-section {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.result-section .result-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.result-section .result-score {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.result-section .result-text {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    margin: 16px 0 30px;
+    line-height: 1.6;
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-glass {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-glass .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* ========== ADMIN PANEL ========== */
+.admin-sidebar {
+    background: rgba(15, 12, 41, 0.95);
+    backdrop-filter: blur(20px);
+    min-height: 100vh;
+    padding: 20px 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar .nav-link {
+    color: var(--text-light);
+    padding: 14px 24px;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    background: rgba(108, 99, 255, 0.2);
+    color: var(--text-white);
+    border-left-color: var(--primary);
+}
+
+.admin-sidebar .nav-link i {
+    width: 24px;
+    margin-right: 10px;
+}
+
+/* ========== STAT KARTASI ========== */
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card .stat-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 4px;
+}
+
+/* ========== TABLE ========== */
+.table-glass {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table-glass table {
+    color: var(--text-white);
+    margin-bottom: 0;
+}
+
+.table-glass thead th {
+    background: rgba(108, 99, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+    padding: 14px 16px;
+    color: var(--text-white);
+    font-size: 0.9rem;
+}
+
+.table-glass tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.table-glass tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ========== BADGE ========== */
+.badge-glass {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.badge-success {
+    background: rgba(0, 200, 83, 0.3);
+    color: #69F0AE;
+}
+
+.badge-danger {
+    background: rgba(255, 23, 68, 0.3);
+    color: #FF8A80;
+}
+
+/* ========== EXAM TIMER ========== */
+.exam-header {
+    position: sticky;
+    top: 70px;
+    z-index: 100;
+    background: rgba(15, 12, 41, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 12px 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.exam-header .exam-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.exam-progress-text {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* ========== CHART CONTAINER ========== */
+.chart-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========== ALERTS ========== */
+.alert-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: var(--text-white);
+}
+
+.alert-glass-success {
+    background: rgba(0, 200, 83, 0.2);
+    border-color: rgba(0, 200, 83, 0.3);
+}
+
+.alert-glass-danger {
+    background: rgba(255, 23, 68, 0.2);
+    border-color: rgba(255, 23, 68, 0.3);
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    padding: 30px 0 20px;
+    text-align: center;
+}
+
+.page-header h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* ========== MODAL ========== */
+.modal-glass .modal-content {
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    color: var(--text-white);
+}
+
+.modal-glass .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-glass .modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-glass .btn-close {
+    filter: invert(1);
+}
+
+/* ========== LOADING ========== */
+.loading-spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========== CONTAINER ========== */
+.content-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (min-width: 768px) {
+    .hero-section h1 {
+        font-size: 3rem;
+    }
+
+    .content-container {
+        max-width: 700px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-glass .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .glass-card {
+        padding: 16px;
+    }
+
+    .question-card {
+        padding: 18px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+}
+
+/* ========== FOOTER ========== */
+.footer-glass {
+    background: rgba(15, 12, 41, 0.8);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 0;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-top: 40px;
+}
+
+/* ========== EXAM OPTION (radio style) ========== */
+.exam-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    color: var(--text-white);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.exam-option:hover {
+    background: rgba(108, 99, 255, 0.2);
+    border-color: rgba(108, 99, 255, 0.4);
+}
+
+.exam-option.selected {
+    background: rgba(108, 99, 255, 0.35);
+    border-color: var(--primary);
+}
+
+/* ========== HISTORY PAGE ========== */
+.history-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-card .history-info h6 {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.history-card .history-info small {
+    color: var(--text-light);
+}
+
+.history-card .history-score {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* ========== SELECT GLASS ========== */
+.select-glass {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: white;
+    padding: 14px 18px;
+    font-size: 1rem;
+}
+
+.select-glass:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.25);
+    color: white;
+}
+
+.select-glass option {
+    background: #1a1a2e;
+    color: white;
+}
+
+/* ========== FADE IN ========== */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== TEST TYPE CARD ========== */
+.test-type-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--text-white);
+    display: block;
+}
+
+.test-type-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(108, 99, 255, 0.25);
+    border-color: var(--primary);
+    color: var(--text-white);
+}
+
+.test-type-card .type-icon {
+    font-size: 2.5rem;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.test-type-card .type-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.test-type-card .type-desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}

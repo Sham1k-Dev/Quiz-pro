@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# HTTPS ga yo'naltirish (hosting uchun)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Xavfsizlik - .sql fayllarni yashirish
+<FilesMatch "\.(sql|log|ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# PHP xatolarni yashirish (production uchun)
+# php_flag display_errors off
